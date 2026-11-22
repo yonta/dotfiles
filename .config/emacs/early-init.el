@@ -84,4 +84,7 @@
 ;;; カスタム変数は別ファイルに保存する
 (setq custom-file "~/.config/emacs/custom.el")
 
+;; wayland + GTK で Shift-SPC が使えない問題を回避
+(setq pgtk-use-im-context-on-new-connection nil)
+
 ;;; early-init.el ends here
