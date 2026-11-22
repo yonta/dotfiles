@@ -37,6 +37,8 @@ CLAUDE*.md
 AGENTS*.md
 .serena/
 .codex
+.claude/
+.agents/
 
 # terraform
 .terraform.lock.hcl
