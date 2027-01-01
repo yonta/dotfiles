@@ -595,16 +595,6 @@ targets."
    ("TAB" . nil)
    ))
 
-(leaf copilot-chat
-  :ensure t
-  :diminish ( copilot-chat-prompt-mode copilot-chat-markdown-prompt-mode
-              copilot-chat-list-mode copilot-chat-org-prompt-mode)
-  :custom
-  (copilot-chat-frontend . 'markdown)
-  :bind (:copilot-chat-prompt-mode-map
-         ;; MEMO: デフォルトで設定されているが効かないので再設定
-         ("C-<return>" . copilot-chat-prompt-send)))
-
 ;;; MODE
 
 (leaf treesit

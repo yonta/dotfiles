@@ -17,11 +17,11 @@
                 biomejs-format browse-at-remote buffer-move cape cargo
                 colorful-mode company company-bootstrap-icons company-bootstrap5
                 company-mlton company-web consult consult-better-jumper
-                consult-eglot copilot copilot-chat corfu csv-mode demap diff-hl
-                diminish direnv dirvish docker docker-compose-mode
-                dockerfile-mode dumb-jump edit-indirect editorconfig
-                eglot-booster elm-mode embark embark-consult erblint expreg
-                flycheck flycheck-color-mode-line flycheck-docker-build-checks
+                consult-eglot copilot corfu csv-mode demap diff-hl diminish
+                direnv dirvish docker docker-compose-mode dockerfile-mode
+                dumb-jump edit-indirect editorconfig eglot-booster elm-mode
+                embark embark-consult erblint expreg flycheck
+                flycheck-color-mode-line flycheck-docker-build-checks
                 flycheck-eglot flycheck-markuplint flycheck-ocaml
                 flycheck-posframe flycheck-rust flycheck-smlsharp flyspell-popup
                 fontaine git-commit-ts-mode git-link git-modes git-timemachine
