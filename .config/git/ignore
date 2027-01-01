@@ -55,3 +55,6 @@ diesel.toml
 
 # rust-analyzer
 rust-analyzer/
+
+# git
+.worktreeinclude

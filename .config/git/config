@@ -102,3 +102,7 @@
 	helper = !/usr/bin/gh auth git-credential
 [credential "https://gist.github.com"]
 	helper = !/usr/bin/gh auth git-credential
+# linked worktree は submodule が未初期化で、recurse すると reset --hard や checkout が途中で失敗する
+# [submodule] recurse = true より後に置く。前に置くと true で上書きされる
+[includeIf "gitdir:**/.git/worktrees/**"]
+	path = linked-worktree.gitconfig
