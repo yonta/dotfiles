@@ -404,9 +404,11 @@ if [ ! -f "${mise}" ]; then
     message "mise is installed and activated."
 fi
 
+# エラー後再実行向けに mise activate をかける
+eval "$(${mise} activate bash)"
+
 # TODO: mise install の判定を shfmt があるかでやってるが不完全
-if [ ! -f "${XDG_DATA_HOME}/mise/installs/shfmt/latest/shfmt" ] &&
-       type mise > /dev/null 2>&1; then
+if [ ! -f "${XDG_DATA_HOME}/mise/installs/shfmt/latest/shfmt" ]; then
     message "Install by mise"
     mise use --global \
          act zig uv aws-cli aws-vault aws-copilot terraform terraform-ls tflint \
