@@ -11,8 +11,8 @@
 (push '(left . 3842) default-frame-alist)
 
 ;; フレームサイズ、、幅、高さ
-(push '(width . 421) default-frame-alist)
-(push '(height . 113) default-frame-alist)
+(push '(width . 413) default-frame-alist)
+(push '(height . 117) default-frame-alist)
 
 ;; フレームの最大化
 ;; (push '(fullscreen . maximized) default-frame-alist)
