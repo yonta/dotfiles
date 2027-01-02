@@ -81,11 +81,6 @@ fi
 # gitkraken
 alias gitkraken="GDK_SCALE=2 gitkraken 1>/dev/null 2>/dev/null"
 
-# GitHub Copilot CLI
-# HACK: aws-copilotとgithub-copilotが同じコマンド名でコンフリクトする
-#       mise execをaliasして回避する
-alias github-copilot='mise exec npm:github-copilot -- copilot'
-
 # wget の情報 DB を XDG 管理下に置く
 alias wget="wget --hsts-file=${XDG_STATE_HOME}/wget-hsts"
 
