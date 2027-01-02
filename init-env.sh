@@ -487,17 +487,11 @@ if [ ! -f "${CARGO_HOME}/bin/bat" ]; then
              mergiraf zoxide
 
     message "Install Cargo config with sccache"
-    rust_config="[target.'cfg(target_os = \"linux\")']
-# linker = \"clang\"
-rustflags = [\"-C\", \"link-arg=-fuse-ld=mold\"]
-
+    rust_config="
 [build]
 rustc-wrapper = \"sccache\"
-
-[net]
-git-fetch-with-cli = true
 "
-    echo "${rust_config}" > "${CARGO_HOME}/config.toml"
+    echo "${rust_config}" >> "${CARGO_HOME}/config.toml"
 
     message "Rust tools are installed."
 fi
