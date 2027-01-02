@@ -49,6 +49,9 @@ shellcheck init-env.sh sym_link.sh .bashrc .bash_profile .bash_env .bash_aliases
 
 ツールを新しく入れるときは、`init-env.sh` への導入の追加と、dotfiles 側の設定の追加がセットになることが多い。
 
+mise で入れるツールは `init-env.sh` に書かず、`.config/mise/config.toml` に書く。`init-env.sh` は `mise install` で未導入のものを入れる。
+このファイルは公開されるので、API キーなどマシン固有の値は追跡しない `~/.config/mise/config.local.toml` に書く。
+
 ### bash
 
 `.bash_env` に環境変数と PATH を置き、`.bash_profile` と `.bashrc` の両方から読む。

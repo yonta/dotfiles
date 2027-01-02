@@ -1,0 +1,79 @@
+[tools]
+act = "latest"
+usage = "latest"
+zig = "latest"
+uv = "latest"
+aws-cli = { version = "latest", symlink_bins = "true" }
+aws-vault = "latest"
+aws-copilot = "latest"
+terraform = "latest"
+tflint = "latest"
+fzf = "latest"
+biome = "latest"
+rust-analyzer = "latest"
+cloudflared = "latest"
+ecspresso = "latest"
+go = "latest"
+hugo = "latest"
+jq = "latest"
+shfmt = "latest"
+shellcheck = "latest"
+hivemind = "latest"
+hadolint = "latest"
+ghalint = "latest"
+yt-dlp = { version = "latest", rename_exe = "yt-dlp" }
+tombi = "latest"
+yarn = "1.22.22"
+"npm:ts-node" = "latest"
+"npm:vscode-langservers-extracted" = "latest"
+"npm:elm" = "latest"
+"npm:elm-format" = "latest"
+"npm:elm-review" = "latest"
+"npm:elm-test" = "latest"
+"npm:@elm-tooling/elm-language-server" = "latest"
+"npm:browser-sync" = "latest"
+"npm:prettier" = "latest"
+"npm:@github/copilot" = "latest"
+flyctl = "latest"
+pipx = "latest"
+ansible = "latest"
+terraform-ls = "latest"
+gcloud = "latest"
+difftastic = "latest"
+yamlfmt = "latest"
+pandoc = "latest"
+age = "latest"
+ruff = "latest"
+circleci-cli = "latest"
+jactionlint = "latest"
+protoc = "latest"
+betterleaks = "latest"
+trufflehog = "latest"
+antigravity-cli = "latest"
+actdk = "1.74.0"
+"github:auth0/auth0-cli" = "latest"
+
+[tools.codex]
+version = "latest"
+minimum_release_age = "0s"
+
+[tools.claude-code]
+version = "latest"
+minimum_release_age = "0d"
+
+[shell_alias]
+github-copilot = "mise exec npm:@github/copilot -- copilot"
+
+[settings]
+activate_aggressive = true
+idiomatic_version_file_enable_tools = ["node"]
+disable_backends = []
+experimental = true
+locked_scopes = ["project"]
+
+[settings.age]
+# パスフレーズつき id_ed25519 だと失敗するので使わない
+# ssh_identity_files = ["~/.ssh/id_ed25519"]
+
+[settings.self_update]
+auto = true

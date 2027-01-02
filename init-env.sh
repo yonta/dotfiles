@@ -231,6 +231,9 @@ if [ ! -L "${HOME}/.bashrc" ]; then
     mv "${HOME}"/.profile "${HOME}/.profile.orig"
 
     message "dotfiles linkings are done."
+else
+    # リンク対象が増えたとき向け。リンク済みのものには何もしない
+    "$(dirname "$(realpath "$0")")/sym_link.sh" copy
 fi
 
 if ! systemctl --user is-enabled bash-history-backup.timer > /dev/null 2>&1; then
@@ -385,41 +388,22 @@ if [ ! -f "${mise}" ]; then
     ${mise} use --global usage
     eval "$(${mise} completions --include-bash-completion-lib bash)"
 
-    mise settings activate_aggressive true
-    mise settings idiomatic_version_file_enable_tools node
-    mise settings set experimental=true
-    mise settings set locked_scopes=project
-    mise settings set self_update.auto=true
-
     message "mise is installed and activated."
 fi
 
 # エラー後再実行向けに mise activate をかける
 eval "$(${mise} activate bash)"
 
-# TODO: mise install の判定を shfmt があるかでやってるが不完全
-if [ ! -f "${XDG_DATA_HOME}/mise/installs/shfmt/latest/shfmt" ]; then
+# ツールと設定は dotfiles の .config/mise/config.toml に書く
+missing_tools="$(${mise} --cd "${HOME}" ls --missing)"
+if [ -n "${missing_tools}" ]; then
     message "Install by mise"
-    mise use --global \
-         act zig uv aws-cli aws-vault aws-copilot terraform terraform-ls tflint \
-         fzf biome rust-analyzer cloudflared ecspresso go hugo jq \
-         shfmt shellcheck hivemind hadolint ghalint actionlint yt-dlp \
-         tombi flyctl ansible pipx difftastic betterleaks \
-         yarn@1.22.22 circleci-cli \
-         npm:ts-node npm:vscode-langservers-extracted \
-         npm:elm npm:elm-format npm:elm-review npm:elm-test \
-         npm:@elm-tooling/elm-language-server \
-         npm:browser-sync npm:prettier \
-         npm:@github/copilot
+    ${mise} --cd "${HOME}" install
 
-    mise use --global codex@latest --minimum-release-age 0s
-    mise settings add minimum_release_age_excludes codex
-    mise use --global claude-code@latest --minimum-release-age 0s
-    mise settings add minimum_release_age_excludes claude-code
+    message "some tools are installed by mise."
+fi
 
-    # aws copilot と github copilot が名前被っている
-    mise shell-alias set github-copilot 'mise exec npm:@github/copilot -- copilot'
-
+if [ ! -f "${XDG_CONFIG_HOME}/biome/biome.jsonc" ]; then
     message "Configure Biome config"
     biome_config='{
   "formatter": {
@@ -434,15 +418,15 @@ if [ ! -f "${XDG_DATA_HOME}/mise/installs/shfmt/latest/shfmt" ]; then
 '
     mkdir --parents "${XDG_CONFIG_HOME}/biome"
     echo "${biome_config}" > "${XDG_CONFIG_HOME}/biome/biome.jsonc"
+fi
 
+if [ ! -f "${XDG_DATA_HOME}/bash-completion/completions/aws-vault.bash" ]; then
     message "Install completions"
     mkdir --parents "${XDG_DATA_HOME}/bash-completion/completions"
     curl -fsSL https://raw.githubusercontent.com/99designs/aws-vault/master/contrib/completions/bash/aws-vault.bash \
          -o "${XDG_DATA_HOME}/bash-completion/completions/aws-vault.bash"
     curl -fsSL https://raw.githubusercontent.com/dsifford/yarn-completion/master/yarn-completion.bash \
          -o "${XDG_DATA_HOME}/bash-completion/completions/yarn"
-
-    message "some tools are installed by mise."
 fi
 
 ########## Install by original script ##########

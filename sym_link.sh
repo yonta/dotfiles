@@ -30,6 +30,7 @@ function remove_original () {
 
 # arg1: file or dir (full path), arg2: target dir (full path)
 function make_link () {
+    mkdir --parents "$(dirname "${2}")"
     ln --symbolic "${1}" "${2}"
 }
 
@@ -53,6 +54,7 @@ files=(
     .config/bat .config/systemd .config/vim
     .bashrc .bash_profile .bash_aliases .bash_env
     .config/screenrc .config/starship.toml .config/ripgrep.conf
+    .config/mise/config.toml
 )
 for file in "${files[@]}"
 do
