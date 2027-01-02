@@ -685,7 +685,7 @@ if ! type "emacs-${emacs_version}" > /dev/null 2>&1; then
     ./configure --without-selinux --with-x --with-pgtk \
                 --with-native-compilation=aot --with-tree-sitter
     # --with-imagemagick
-    make -j
+    make -j"$(nproc)"
     sudo make install
 
     message "Emacs is installed."
