@@ -50,7 +50,6 @@ protoc = "latest"
 betterleaks = "latest"
 trufflehog = "latest"
 antigravity-cli = "latest"
-actdk = "1.74.0"
 "github:auth0/auth0-cli" = "latest"
 
 [tools.codex]
