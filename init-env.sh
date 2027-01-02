@@ -229,10 +229,12 @@ if [ ! -L "${HOME}/.bashrc" ]; then
     "$(dirname "$(realpath "$0")")/sym_link.sh" copy
     mv "${HOME}"/.profile "${HOME}/.profile.orig"
 
+    message "dotfiles linkings are done."
+fi
+
+if ! systemctl --user is-enabled bash-history-backup.timer > /dev/null 2>&1; then
     message "Enable bash backup"
     systemctl --user enable --now bash-history-backup.timer
-
-    message "dotfiles linkings are done."
 fi
 
 ########## Install git secrets hooks and config ##########
