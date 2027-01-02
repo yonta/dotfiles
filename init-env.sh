@@ -121,7 +121,7 @@ if [ ! -d "${HOME}/.config" ]; then
     mkdir --parents "${XDG_CONFIG_HOME}" "${XDG_CACHE_HOME}" "${XDG_DATA_HOME}"
 fi
 
-if [ ! -d "${HOME}/git" ]; then
+if [ ! -d "${HOME}/tmp" ]; then
     message "Make git and tmp directories"
     cd "${HOME}"
     mkdir --parents git tmp bin
@@ -224,14 +224,9 @@ fi
 
 header "dotfiles"
 
-if [ ! -d "${HOME}/git/config" ]; then
-    message "Clone config"
-    cd "${HOME}/git"
-    git clone git@github.com:yonta/dotfiles.git config
-
+if [ ! -L "${HOME}/.bashrc" ]; then
     message "Link config files"
-    cd config
-    ./sym_link.sh copy
+    "$(dirname "$(realpath "$0")")/sym_link.sh" copy
     mv "${HOME}"/.profile "${HOME}/.profile.orig"
 
     message "Enable bash backup"
