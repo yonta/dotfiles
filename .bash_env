@@ -10,14 +10,22 @@ export XDG_STATE_HOME="${XDG_STATE_HOME:-${HOME}/.local/state}"
 # WSLGによって設定済み
 # XDG_RUNTIME_DIR=/mnt/wslg/runtime-dir
 
+# 入れ子のシェルや .bash_profile 経由で 2 回読まれても、同じ項目を重ねない
+__path_prepend() {
+    case ":${PATH}:" in
+        *":${1}:"*) ;;
+        *) PATH="${1}:${PATH}" ;;
+    esac
+}
+
 # set PATH so it includes user's private bin if it exists
 if [ -d "${HOME}/bin" ] ; then
-    PATH="${HOME}/bin:${PATH}"
+    __path_prepend "${HOME}/bin"
 fi
 
 # set PATH so it includes user's private bin if it exists
 if [ -d "${HOME}/.local/bin" ] ; then
-    PATH="${HOME}/.local/bin:${PATH}"
+    __path_prepend "${HOME}/.local/bin"
 fi
 
 # EDITOR
@@ -28,7 +36,7 @@ export EDITOR=vi
 export RUSTUP_HOME="${XDG_DATA_HOME}/rustup"
 export CARGO_HOME="${XDG_DATA_HOME}/cargo"
 if [ -d "${CARGO_HOME}/bin" ] ; then
-    PATH="${CARGO_HOME}/bin:${PATH}"
+    __path_prepend "${CARGO_HOME}/bin"
 fi
 
 # rlwrap home
@@ -36,23 +44,23 @@ export RLWRAP_HOME="${XDG_CACHE_HOME}/rlwrap"
 
 # SML/NJ
 if [ -d "${XDG_DATA_HOME}/smlnj" ] ; then
-    PATH="${XDG_DATA_HOME}/smlnj/bin:${PATH}"
+    __path_prepend "${XDG_DATA_HOME}/smlnj/bin"
 fi
 
 # MLton
 if [ -d "${XDG_DATA_HOME}/mlton" ] ; then
-    PATH="${XDG_DATA_HOME}/mlton/bin:${PATH}"
+    __path_prepend "${XDG_DATA_HOME}/mlton/bin"
 fi
 
 # SML#
 if [ -d "/opt/smlsharp/" ] ; then
-    PATH="/opt/smlsharp/bin:${PATH}"
+    __path_prepend "/opt/smlsharp/bin"
 fi
 
 # Ruby
 export RBENV_ROOT="${XDG_DATA_HOME}/rbenv"
 if  [ -d "${RBENV_ROOT}/bin" ] ; then
-    PATH="${RBENV_ROOT}/bin:${PATH}"
+    __path_prepend "${RBENV_ROOT}/bin"
 fi
 
 export BUNDLE_USER_HOME="${XDG_CONFIG_HOME}/bundle"
@@ -77,8 +85,9 @@ export TS_NODE_HISTORY="${XDG_CACHE_HOME}/ts-node/history"
 # bun
 export BUN_INSTALL="${XDG_DATA_HOME}/bun"
 if [ -d "${BUN_INSTALL}/bin" ] ; then
-    PATH="${BUN_INSTALL}/bin:${PATH}"
+    __path_prepend "${BUN_INSTALL}/bin"
 fi
+unset -f __path_prepend
 
 # grip
 export GRIPHOME="${XDG_CONFIG_HOME}/grip"
