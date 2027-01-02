@@ -200,7 +200,7 @@ fi
 header "base needed packages"
 
 packages=(aptitude gitk build-essential autoconf automake unzip zip httpie jq
-          rlwrap clang git-secrets python3-venv python-is-python3 pass keychain
+          rlwrap clang python3-venv python-is-python3 pass keychain
           fonts-vlgothic fonts-noto-cjk-extra fonts-noto-color-emoji
           fonts-symbola
           language-pack-ja manpages-ja manpages-ja-dev aptitude-doc-ja
@@ -237,17 +237,6 @@ if ! systemctl --user is-enabled bash-history-backup.timer > /dev/null 2>&1; the
     message "Enable bash backup"
     systemctl --user enable --now bash-history-backup.timer
 fi
-
-########## Install git secrets hooks and config ##########
-
-header "git secrets"
-
-message "Install git secrets hooks and config"
-
-# git hooks への登録
-# git secrets --add --global
-# ~/.config/git/config への登録
-# git secrets --register-aws --global
 
 ########## Install 3rd party apt packages ##########
 
