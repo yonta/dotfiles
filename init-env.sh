@@ -48,7 +48,7 @@ Components: main universe restricted multiverse
 Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
 # Enabled: no
 "
-    sudo sh -c "echo \"${apt_sources}\" > /etc/apt/sources.list.d/ubuntu-jp-mirror.sources"
+    printf '%s' "${apt_sources}" | sudo tee /etc/apt/sources.list.d/ubuntu-jp-mirror.sources > /dev/null
 
     message "Disabled default ubuntu.sources"
     sudo sed --in-place '/Signed-By:/a Enabled: no' /etc/apt/sources.list.d/ubuntu.sources
@@ -91,7 +91,7 @@ Components: multiverse
 Enabled: no
 Signed-By: /etc/apt/keyrings/ubuntu-ja-archive-keyring.gpg
 "
-    sudo sh -c "echo \"${apt_sources}\" > /etc/apt/sources.list.d/ubuntu-ja.sources"
+    printf '%s' "${apt_sources}" | sudo tee /etc/apt/sources.list.d/ubuntu-ja.sources > /dev/null
     sudo wget https://www.ubuntulinux.jp/ubuntu-jp-ppa-keyring.gpg -P /etc/apt/keyrings/
     sudo wget https://www.ubuntulinux.jp/ubuntu-ja-archive-keyring.gpg -P /etc/apt/keyrings/
 fi
@@ -171,8 +171,6 @@ fi
 header "wsl.conf"
 
 if uname -a | grep '\-microsoft' > /dev/null 2>&1; then # WSL
-    message "Install wsl.conf"
-
     # MEMO: Windows側の.exeファイルのみを実行権限付きにする方法がない。
     #       かといってfmask=113のようなxなしで使うとexeファイルが実行できず、
     #       wslviewなどが動かない。
@@ -187,9 +185,12 @@ appendWindowsPath = false
 [user]
 default = kei
 '
-    sudo sh -c "echo \"${wslconf}\" > /etc/wsl.conf"
+    if ! printf '%s' "${wslconf}" | cmp --silent - /etc/wsl.conf; then
+        message "Install wsl.conf"
+        printf '%s' "${wslconf}" | sudo tee /etc/wsl.conf > /dev/null
 
-    message "wsl.conf is updated"
+        message "wsl.conf is updated"
+    fi
 fi
 
 ########## Install by apt ##########
@@ -272,7 +273,7 @@ Suites: ${codename}
 Components: stable
 Signed-By: /etc/apt/keyrings/docker.asc
 "
-    sudo sh -c "echo \"${docker_source}\" > /etc/apt/sources.list.d/docker.sources"
+    printf '%s' "${docker_source}" | sudo tee /etc/apt/sources.list.d/docker.sources > /dev/null
 
     message "Install Docker comunity edition"
     sudo apt update
@@ -296,7 +297,7 @@ Suites: ${codename}-pgdg
 Components: main
 Signed-By: /etc/apt/keyrings/pgdg.asc
 "
-    sudo sh -c "echo \"${pgdg_source}\" > /etc/apt/sources.list.d/pgdg.sources"
+    printf '%s' "${pgdg_source}" | sudo tee /etc/apt/sources.list.d/pgdg.sources > /dev/null
 
     message "Install PostgreSQL dev files"
     sudo apt update
@@ -321,7 +322,7 @@ Architectures: amd64
 Components: main
 Signed-By: /etc/apt/keyrings/githubcli-archive-keyring.gpg
 "
-    sudo sh -c "echo \"${gh_source}\" > /etc/apt/sources.list.d/github-cli.sources"
+    printf '%s' "${gh_source}" | sudo tee /etc/apt/sources.list.d/github-cli.sources > /dev/null
 
     message "Install GitHub CLI"
     sudo apt update
