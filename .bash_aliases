@@ -51,8 +51,6 @@ fi
 # vim
 if type vim > /dev/null 2>&1 ; then
     alias vi='vim'
-    alias lessv='/usr/share/vim/vim82/macros/less.sh'
-    alias vless='lessv'
 fi
 
 # emacs

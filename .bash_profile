@@ -20,17 +20,6 @@ if [ -n "${WSLENV}" ] ; then
         # 全角半角キーが連打されるのを防ぐ
         xset -r 49
     fi
-
-    # WSL1のみ
-    if uname -a | grep -e 'Microsoft' > /dev/null 2>&1 ; then
-        # Change default file and directory permission for WSL
-        umask 0022
-        export DOCKER_HOST='tcp://localhost:2375'
-        # SSHログインじゃないとき
-        if [ -z "${SSH_CLIENT}" ]; then
-            export DISPLAY=localhost:0
-        fi
-    fi
 fi
 
 

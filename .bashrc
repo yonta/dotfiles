@@ -152,22 +152,9 @@ else
     if [ "$color_prompt" = yes ]; then
         # shellcheck disable=SC2016
         PS1_1='${debian_chroot:+($debian_chroot)}\[\033[01;32m\]\u@\h'
-        OSNAME=''
         # shellcheck disable=SC2016
         PS1_2='\[\033[00m\]:\[\033[01;34m\]\w\[\033[35m\]$(__git_ps1)\[\033[00m\]\$ '
-        # WSLでubuntu/openSUSEの両方がある場合、OS名をいれる
-        if uname -a | grep -e 'Microsoft' -e 'microsoft' > /dev/null 2>&1 ; then
-            if type "ubuntu.exe" > /dev/null 2>&1 ; then
-                if type "openSUSE-42.exe" > /dev/null 2>&1 ; then
-                    if grep 'Ubuntu' /etc/os-release > /dev/null 2>&1; then
-                        OSNAME='-ubuntu'
-                    elif grep 'openSUSE' /etc/os-release > /dev/null 2>&1; then
-                        OSNAME='-openSUSE'
-                    fi
-                fi
-            fi
-        fi
-        PS1="${PS1_1}${OSNAME}${PS1_2}"
+        PS1="${PS1_1}${PS1_2}"
     else
         PS1='${debian_chroot:+($debian_chroot)}\u@\h:\w\$ '
     fi
@@ -259,12 +246,6 @@ fi
 if type rustup > /dev/null 2>&1 ; then
     eval "$(rustup completions bash)"
     eval "$(rustup completions bash cargo)"
-fi
-
-# OPAM configuration
-if [ -n "${OPAMROOT}" ] && [ -f "${OPAMROOT}/opam-init/init.sh" ] ; then
-    # shellcheck disable=SC1091
-    source "${OPAMROOT}/opam-init/init.sh" 2>&1 /dev/null
 fi
 
 # Python

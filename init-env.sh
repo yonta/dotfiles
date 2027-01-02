@@ -248,27 +248,6 @@ message "Install git secrets hooks and config"
 
 ########## Install 3rd party apt packages ##########
 
-# SML#
-
-header "SML#"
-
-if dpkg --compare-versions "${DISTRIB_RELEASE}" le "22.04"; then
-    message "SML# is supported Ubuntu 22.04 or later."
-    warning "Skip SML# installation."
-    exit 0
-    if ! type smlsharp > /dev/null 2>&1; then
-        message "Add SML# repository"
-        # add-apt-repositoryがapt updateしてくれる
-        sudo apt-add-repository --yes ppa:smlsharp/ppa
-
-        message "Install SML#"
-        sudo apt install -y smlsharp
-
-        message "SML# is installed"
-    fi
-else
-    echo "SML# is not supported Ubuntu 22.10 or later."
-fi
 # Install Dcoker
 
 header "Docker"

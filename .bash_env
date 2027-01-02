@@ -34,9 +34,6 @@ fi
 # rlwrap home
 export RLWRAP_HOME="${XDG_CACHE_HOME}/rlwrap"
 
-# OPAM configuration
-export OPAMROOT="${XDG_DATA_HOME}/opam"
-
 # SML/NJ
 if [ -d "${XDG_DATA_HOME}/smlnj" ] ; then
     PATH="${XDG_DATA_HOME}/smlnj/bin:${PATH}"
